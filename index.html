@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE BOYZ FC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .app-container {
+            width: 100%;
+            max-width: 480px; 
+            background-color: #000000;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 60px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- HEADER SECTION --- */
+        .header {
+            width: 100%;
+            height: 450px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* Red Spotlight Effect */
+            background: radial-gradient(circle at 50% 30%, rgba(139, 0, 0, 0.8) 0%, rgba(0, 0, 0, 1) 70%);
+        }
+
+        /* "WE ARE" Watermark */
+        .watermark-text {
+            position: absolute;
+            top: 10%;
+            font-size: 117px;
+            font-weight: 970;
+            color: rgba(139, 0, 0, 0.15); 
+            line-height: 0.8;
+            text-align: center;
+            z-index: 1;
+            width: 100%;
+            pointer-events: none;
+            text-transform: uppercase;
+            font-stretch: condensed;
+        }
+
+        /* Logo Styling */
+        .logo-container {
+            width: 270px; 
+            height: 270px;
+            z-index: 10;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Logo entrance animation */
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.1));
+        }
+
+        /* Title & Handle */
+        .title {
+            font-size: 30px;
+            font-weight: 900;
+            text-transform: uppercase;
+            z-index: 10;
+            margin-bottom: 5px;
+            text-align: center;
+            letter-spacing: 1px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .handle {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ccc;
+            z-index: 10;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        /* --- SOCIAL BUTTONS --- */
+        .social-bar {
+            display: flex;
+            gap: 40px;
+            z-index: 20;
+            margin-bottom: -30px; 
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            position: relative;
+            background: black; 
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .social-btn img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .social-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- CONTENT CARD SECTION --- */
+        .content-card {
+            background: linear-gradient(180deg, #660f0f 0%, #3d0505 50%, #1a0000 100%);
+            width: 95%;
+            border-radius: 40px;
+            padding: 50px 20px 40px 20px;
+            text-align: center;
+            position: relative;
+            margin-top: 15px;
+            box-shadow: 0 -5px 20px rgba(50, 0, 0, 0.5);
+            border-top: 1px solid #8B0000;
+            
+            /* Card Animation */
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        /* Delay for the second card */
+        .content-card.second-card {
+            animation-delay: 0.8s;
+            background: linear-gradient(180deg, #1a0000 0%, #0d0000 100%);
+            border-top: 1px solid #444;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .intro-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+            font-weight: 400;
+            padding: 0 10px;
+        }
+        
+        /* Stats Block */
+        .stats-block {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Watermark inside stats block (FC Triangle) */
+        .stats-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            opacity: 0.1; 
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stats-list {
+            position: relative;
+            z-index: 1;
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        
+        .stats-list span {
+            color: #ccc;
+        }
+
+        /* Achievements & Milestones Lists */
+        .list-section {
+            margin-bottom: 25px;
+        }
+        
+        .list-intro {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .achievement-item {
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #eee;
+        }
+
+        .highlight-text {
+            font-weight: 600;
+            color: #ffd700; /* Gold color for highlights */
+        }
+
+        .footer-milestones {
+            margin-top: 30px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .milestone-num {
+            font-weight: 700;
+            font-size: 14px;
+            color: white;
+        }
+
+        /* --- SCREENSHOT CONTAINER --- */
+        .screenshot-container {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(200, 160, 50, 0.3); /* Goldish border */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            margin-top: 10px;
+        }
+
+        .screenshot-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <div class="watermark-text">
+               MAKE<br>GREAT<br>AGAIN
+            </div>
+
+            <div class="logo-container">
+                <img src="1769805970012-removebg-preview.png" alt="THE BOYZ FC Logo" class="logo-img">
+            </div>
+
+            <h1 class="title">THE BOYZ FC</h1>
+            <div class="handle">@theboyzfc_</div>
+
+            <div class="social-bar">
+                <a href="https://www.instagram.com/theboyzfc_?igsh=MXdldGRyenZhcmw4cQ==" target="_blank" class="social-btn">
+                    <img src="instagram-icon-33502 (1).png" alt="Instagram">
+                </a>
+
+                <a href="https://chat.whatsapp.com/G4PL3Cy6SXS9AH5V06iHOG?mode=gi_t" target="_blank" class="social-btn">
+                    <img src="whatsapp-logo-png-2283.png" alt="WhatsApp">
+                </a>
+
+                <a href="#" class="social-btn" onclick="alert('Discord link coming soon!')">
+                    <img src="discord-logo-png-7617.png" alt="Discord">
+                </a>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2 class="section-title">LEAGUE STATS</h2>
+
+            <p class="intro-text">
+                THE BOYZ FC stands as a dominant force in EA Sports FC Mobile. Below is our current standing and legacy.
+            </p>
+
+            <div class="stats-block">
+                <img src="a6def9b745d0946b0478698e2826d3e6-removebg-preview.png" class="stats-watermark" alt="FC Watermark">
+                
+                <div class="stats-list">
+                    Owner: <span class="highlight-text">SUMIT240</span><br>
+                    Level: 45<br>
+                    Members: 100/100<br>
+                    Fame Points: 116<br>
+                    Date of Foundation: 2025-5-7
+                </div>
+            </div>
+
+            <div class="list-section">
+                <p class="list-intro">Our trophy cabinet tells the story of consistent dominance:</p>
+                <div class="achievement-item"><span class="highlight-text">Top Scorer V</span> - Elite attacking prowess</div>
+                <div class="achievement-item"><span class="highlight-text">Thriving League V</span> - Community excellence</div>
+                <div class="achievement-item"><span class="highlight-text">Peak Performers V</span> - Maximum performance</div>
+                <div class="achievement-item"><span class="highlight-text">Prestigious Club V</span> - Elite status recognition</div>
+                <div class="achievement-item"><span class="highlight-text">Quest Fanatic IV</span> - Dedicated completion</div>
+            </div>
+
+            <div class="footer-milestones">
+                <p style="margin-bottom: 10px; color:#ddd;">Milestones Achieved:</p>
+                
+                <div><span class="milestone-num">52,654</span> Total Goals Scored</div>
+                <div><span class="milestone-num">11,681</span> Total League OVR</div>
+                <div><span class="milestone-num">168,945</span> Highest Activity</div>
+                <div><span class="milestone-num">385</span> Total Quests</div>
+                <div><span class="milestone-num">115</span> League Tournament Wins</div>
+            </div>
+        </div>
+
+        <div class="content-card second-card">
+            <h2 class="section-title">OFFICIAL PROFILE</h2>
+            
+            <p class="intro-text">
+                Verified in-game profile screenshot.
+            </p>
+
+            <div class="screenshot-container">
+                <img src="fcmobile_screenshot (1).png" alt="In-Game Profile Screenshot" class="screenshot-img">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
